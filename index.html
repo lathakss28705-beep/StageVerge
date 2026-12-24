@@ -1,1 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StageVerge | Smart Event Management</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f6fb;color:#20233a}
+header{background:#17152f;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:#b9a3ff}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{padding:85px 8%;background:linear-gradient(120deg,#211747,#6844b5);color:white;text-align:center}
+.hero h1{font-size:45px;margin-bottom:18px}
+.hero p{font-size:17px;margin-bottom:28px}
+.btn{background:#ffca65;color:#25183f;border:0;padding:13px 24px;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:55px 8%}
+.section-title{text-align:center;font-size:30px;margin-bottom:30px}
+.search{display:block;margin:0 auto 30px;padding:14px;width:min(100%,500px);border:1px solid #ddd;border-radius:8px;font-size:15px}
+.filters{text-align:center;margin-bottom:28px}
+.filters button{padding:10px 17px;margin:5px;border:0;border-radius:20px;background:#e8e2fa;color:#51358b;cursor:pointer}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #2221}
+.event-image{height:145px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#d8c9ff,#eee7ff)}
+.card-content{padding:20px}
+.card h3{color:#563b96;margin-bottom:10px}
+.card p{color:#666;line-height:1.7;font-size:14px}
+.card button{margin-top:15px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+.feature{background:white;padding:25px;border-radius:12px}
+.feature span{font-size:35px}
+.feature h3{margin:12px}
+.feature p{color:#666;line-height:1.6}
+#booking{background:#ece8fa;text-align:center}
+#booking p{margin:12px;color:#555}
+.seats{display:grid;grid-template-columns:repeat(5,45px);justify-content:center;gap:10px;margin:25px}
+.seat{padding:10px 0;border:0;border-radius:6px;background:#cfc7e7;cursor:pointer}
+.seat.selected{background:#7551c7;color:white}
+.seat.booked{background:#aaa;color:white;cursor:not-allowed}
+#contact{text-align:center;line-height:2}
+footer{text-align:center;background:#17152f;color:white;padding:25px}
+@media(max-width:600px){.hero h1{font-size:32px}header{gap:15px}nav a{margin:5px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ StageVerge</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#features">Features</a>
+<a href="#booking">Seats</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
 
+<div class="hero" id="home">
+<h1>Your Events. Your Experience.</h1>
+<p>Discover amazing events and explore your next unforgettable experience.</p>
+<a href="#events" class="btn">Explore Events</a>
+</div>
+
+<section id="events">
+<h2 class="section-title">Discover Upcoming Events</h2>
+<input class="search" id="search" placeholder="Search events..." oninput="filterEvents()">
+<div class="filters">
+<button onclick="category('All')">All</button>
+<button onclick="category('Music')">Music</button>
+<button onclick="category('Dance')">Dance</button>
+<button onclick="category('Technology')">Technology</button>
+</div>
+<div class="events" id="eventList">
+<div class="card" data-category="Music">
+<div class="event-image">🎵</div>
+<div class="card-content">
+<h3>Music Fest 2026</h3>
+<p>Category: Music</p><p>Enjoy an exciting live music experience.</p>
+<button class="btn" onclick="chooseEvent('Music Fest 2026')">Explore Event</button>
+</div></div>
+<div class="card" data-category="Dance">
+<div class="event-image">💃</div>
+<div class="card-content">
+<h3>Dance Night 2026</h3>
+<p>Category: Dance</p><p>Experience a spectacular evening of dance.</p>
+<button class="btn" onclick="chooseEvent('Dance Night 2026')">Explore Event</button>
+</div></div>
+<div class="card" data-category="Technology">
+<div class="event-image">💻</div>
+<div class="card-content">
+<h3>Tech Expo 2026</h3>
+<p>Category: Technology</p><p>Explore innovation and emerging technologies.</p>
+<button class="btn" onclick="chooseEvent('Tech Expo 2026')">Explore Event</button>
+</div></div>
+</div>
+</section>
+
+<section id="features">
+<h2 class="section-title">Why Choose StageVerge?</h2>
+<div class="features">
+<div class="feature"><span>🎫</span><h3>Easy Booking</h3><p>A simple event discovery and booking experience.</p></div>
+<div class="feature"><span>💺</span><h3>Smart Seats</h3><p>Explore an interactive seat selection demonstration.</p></div>
+<div class="feature"><span>🎉</span><h3>Great Events</h3><p>Find exciting events across different categories.</p></div>
+</div>
+</section>
+
+<section id="booking">
+<h2 class="section-title">Seat Selection Demo</h2>
+<p id="selectedEvent">Select an event from the events section.</p>
+<p>Choose an available seat below:</p>
+<div class="seats" id="seatGrid"></div>
+<p id="seatMessage">No seat selected</p>
+<button class="btn" onclick="confirmSeat()">Confirm Demo Selection</button>
+<p style="font-size:12px">Demonstration only. This does not create a real booking.</p>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact StageVerge</h2>
+<p>Discover events. Enjoy experiences. Make memories.</p>
+<p>StageVerge – Smart Event Management Platform</p>
+</section>
+
+<footer>© 2026 StageVerge. All rights reserved.</footer>
+
+<script>
+let currentCategory="All";
+let selectedSeat=null;
+let selectedEvent="";
+
+function chooseEvent(name){
+selectedEvent=name;
+document.getElementById("selectedEvent").textContent="Selected Event: "+name;
+document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+function category(name){
+currentCategory=name;
+filterEvents();
+}
+
+function filterEvents(){
+let query=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+let matchCategory=currentCategory==="All"||card.dataset.category===currentCategory;
+let matchSearch=card.textContent.toLowerCase().includes(query);
+card.style.display=matchCategory&&matchSearch?"block":"none";
+});
+}
+
+function createSeats(){
+let grid=document.getElementById("seatGrid");
+for(let i=1;i<=15;i++){
+let seat=document.createElement("button");
+seat.textContent=i;
+seat.className="seat"+([3,8].includes(i)?" booked":"");
+if(![3,8].includes(i)){
+seat.onclick=()=>{
+document.querySelectorAll(".seat").forEach(s=>s.classList.remove("selected"));
+seat.classList.add("selected");
+selectedSeat=i;
+document.getElementById("seatMessage").textContent="Selected seat: "+i;
+};
+}
+grid.appendChild(seat);
+}
+}
+
+function confirmSeat(){
+if(!selectedEvent){
+alert("Please select an event first.");
+return;
+}
+if(!selectedSeat){
+alert("Please select an available seat.");
+return;
+}
+alert("Demo selection: "+selectedEvent+" | Seat "+selectedSeat+". No real booking was created.");
+}
+createSeats();
+</script>
+</body>
+</html>
